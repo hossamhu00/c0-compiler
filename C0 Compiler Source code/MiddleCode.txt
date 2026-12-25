@@ -1,0 +1,29 @@
+void main()
+i = 0
+Label_t2:
+t3 = i
+t5 = t3 - 5
+bgez Label_t0, t5
+t7 = i
+t8 = i
+arr[t7] = t8
+i = i + 1
+JMP Label_t2
+Label_t0:
+write t9
+read n
+write t10
+read c
+write t11
+write n
+write t12
+write c
+write t13
+write t14
+write t15
+write t16
+write t17
+write arr
+ret
+end_func main
+end_prog main

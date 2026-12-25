@@ -1,0 +1,661 @@
+# depslib dependency file v1.0
+1511536195 source:e:\compiler2017\compiler\errorhandler.cpp
+	"ErrorHandler.h"
+
+1511227603 source:e:\compiler2017\compiler\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Symbol.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1511228197 e:\compiler2017\compiler\symbol.h
+	<iostream>
+	<string>
+	"global.h"
+
+1511265958 e:\compiler2017\compiler\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Symbol.h"
+	"ErrorHandler.h"
+
+1513133327 source:e:\compiler2017\compiler\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Symbol.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+	"Optimizer.h"
+
+1511528521 source:e:\compiler2017\compiler\symbol.cpp
+	<iostream>
+	<string>
+	"Symbol.h"
+
+1510840467 e:\compiler2017\compiler\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1514117763 source:e:\compiler2017\compiler\parser.cpp
+	<vector>
+	<cstdlib>
+	"Symbol.h"
+	"Parser.h"
+
+1513515439 e:\compiler2017\compiler\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1511783829 source:e:\compiler2017\compiler\middlecode.cpp
+	"MiddleCode.h"
+
+1511528765 source:e:\compiler2017\compiler\symboltable.cpp
+	"SymbolTable.h"
+
+1511783400 source:e:\compiler2017\compiler\tableitem.cpp
+	"TableItem.h"
+
+1511783382 e:\compiler2017\compiler\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1511780317 e:\compiler2017\compiler\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1512221872 e:\compiler2017\compiler\global.h
+
+1512700446 e:\compiler2017\compiler\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1512218441 e:\compiler2017\compiler\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1513298064 source:e:\compiler2017\compiler\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+
+1515854933 e:\compiler2017\compiler\optimizer.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+
+1515583912 source:e:\compiler2017\compiler\optimizer.cpp
+	<algorithm>
+	"Optimizer.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\errorhandler.cpp
+	"ErrorHandler.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Symbol.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\symbol.h
+	<iostream>
+	<string>
+	"global.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\global.h
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Symbol.h"
+	"ErrorHandler.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Symbol.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+	"Optimizer.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1522825662 c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\optimizer.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\middlecode.cpp
+	"MiddleCode.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\optimizer.cpp
+	<algorithm>
+	"Optimizer.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\parser.cpp
+	<vector>
+	<cstdlib>
+	"Symbol.h"
+	"Parser.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\symbol.cpp
+	<iostream>
+	<string>
+	"Symbol.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\symboltable.cpp
+	"SymbolTable.h"
+
+1522825662 source:c:\users\hp\desktop\c_compiler2017-master\c_compiler2017-master\compiler\tableitem.cpp
+	"TableItem.h"
+
+1593302122 source:c:\users\hp\desktop\scannerparser\errorhandler.cpp
+	"ErrorHandler.h"
+
+1590776082 c:\users\hp\desktop\scannerparser\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1593376205 source:c:\users\hp\desktop\scannerparser\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Token.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1590418596 c:\users\hp\desktop\scannerparser\symbol.h
+	<iostream>
+	<string>
+	"global.h"
+
+1593009177 c:\users\hp\desktop\scannerparser\global.h
+
+1593376200 c:\users\hp\desktop\scannerparser\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Token.h"
+	"ErrorHandler.h"
+
+1593288947 source:c:\users\hp\desktop\scannerparser\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Token.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+
+1590776101 c:\users\hp\desktop\scannerparser\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1590776039 c:\users\hp\desktop\scannerparser\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1590775963 c:\users\hp\desktop\scannerparser\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1590782688 c:\users\hp\desktop\scannerparser\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1593189195 c:\users\hp\desktop\scannerparser\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1522825662 c:\users\hp\desktop\scannerparser\optimizer.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+
+1590777251 source:c:\users\hp\desktop\scannerparser\middlecode.cpp
+	"MiddleCode.h"
+
+1593294255 source:c:\users\hp\desktop\scannerparser\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+
+1522825662 source:c:\users\hp\desktop\scannerparser\optimizer.cpp
+	<algorithm>
+	"Optimizer.h"
+
+1593376248 source:c:\users\hp\desktop\scannerparser\parser.cpp
+	<vector>
+	<cstdlib>
+	"Token.h"
+	"Parser.h"
+
+1590418452 source:c:\users\hp\desktop\scannerparser\symbol.cpp
+	<iostream>
+	<string>
+	"Symbol.h"
+
+1590776054 source:c:\users\hp\desktop\scannerparser\symboltable.cpp
+	"SymbolTable.h"
+
+1590776062 source:c:\users\hp\desktop\scannerparser\tableitem.cpp
+	"TableItem.h"
+
+1590776002 c:\users\hp\desktop\scannerparser\token.h
+	<iostream>
+	<string>
+	"global.h"
+
+1590776070 source:c:\users\hp\desktop\scannerparser\token.cpp
+	<iostream>
+	<string>
+	"Token.h"
+
+1593302122 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\errorhandler.cpp
+	"ErrorHandler.h"
+
+1590776082 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1593376205 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Token.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1590776002 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\token.h
+	<iostream>
+	<string>
+	"global.h"
+
+1593009177 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\global.h
+
+1593376200 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Token.h"
+	"ErrorHandler.h"
+
+1593288947 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Token.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+
+1590776101 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1590776039 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1590775963 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1590782688 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1593189195 c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1590777251 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\middlecode.cpp
+	"MiddleCode.h"
+
+1593294255 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+
+1593376248 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\parser.cpp
+	<vector>
+	<cstdlib>
+	"Token.h"
+	"Parser.h"
+
+1590776054 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\symboltable.cpp
+	"SymbolTable.h"
+
+1590776062 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\tableitem.cpp
+	"TableItem.h"
+
+1590776070 source:c:\users\hp\desktop\compilerlabsteps\phase5 - project reports and release\c0 compiler source code\token.cpp
+	<iostream>
+	<string>
+	"Token.h"
+
+1593302122 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\errorhandler.cpp
+	"ErrorHandler.h"
+
+1590776082 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1593376205 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Token.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1590776002 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\token.h
+	<iostream>
+	<string>
+	"global.h"
+
+1593009177 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\global.h
+
+1593376200 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Token.h"
+	"ErrorHandler.h"
+
+1593288947 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Token.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+
+1590776101 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1590776039 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1590775963 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1590782688 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1593189195 c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1590777251 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\middlecode.cpp
+	"MiddleCode.h"
+
+1593458007 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+
+1593376248 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\parser.cpp
+	<vector>
+	<cstdlib>
+	"Token.h"
+	"Parser.h"
+
+1590776054 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\symboltable.cpp
+	"SymbolTable.h"
+
+1590776062 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\tableitem.cpp
+	"TableItem.h"
+
+1590776070 source:c:\users\hp\desktop\compilerlabsteps\phase5\c0 compiler source code\token.cpp
+	<iostream>
+	<string>
+	"Token.h"
+
+1593302122 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\errorhandler.cpp
+	"ErrorHandler.h"
+
+1590776082 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\errorhandler.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+
+1593376205 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\lexer.cpp
+	<iostream>
+	<string>
+	<fstream>
+	<cctype>
+	<cstdlib>
+	"Token.h"
+	"Lexer.h"
+	"ErrorHandler.h"
+
+1590776002 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\token.h
+	<iostream>
+	<string>
+	"global.h"
+
+1593009177 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\global.h
+
+1593376200 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\lexer.h
+	<iostream>
+	<string>
+	<fstream>
+	<map>
+	"Token.h"
+	"ErrorHandler.h"
+
+1593288947 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\main.cpp
+	<fstream>
+	<cstdlib>
+	"MiddleCode.h"
+	"ErrorHandler.h"
+	"Lexer.h"
+	"Token.h"
+	"TableItem.h"
+	"SymbolTable.h"
+	"Parser.h"
+	"MIPSTranslator.h"
+
+1590776101 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\middlecode.h
+	<iostream>
+	<string>
+	<vector>
+	<map>
+	"global.h"
+	"TableItem.h"
+
+1590776039 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\tableitem.h
+	<string>
+	<vector>
+	<iostream>
+	"global.h"
+	"SymbolTable.h"
+
+1590775963 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\symboltable.h
+	<iostream>
+	<map>
+	<string>
+	"global.h"
+	"TableItem.h"
+
+1590782688 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\parser.h
+	"Lexer.h"
+	"MiddleCode.h"
+	"SymbolTable.h"
+	"global.h"
+
+1593189195 c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\mipstranslator.h
+	"MiddleCode.h"
+	"SymbolTable.h"
+	<queue>
+
+1590777251 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\middlecode.cpp
+	"MiddleCode.h"
+
+1593376248 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\parser.cpp
+	<vector>
+	<cstdlib>
+	"Token.h"
+	"Parser.h"
+
+1590776054 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\symboltable.cpp
+	"SymbolTable.h"
+
+1590776062 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\tableitem.cpp
+	"TableItem.h"
+
+1590776070 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\token.cpp
+	<iostream>
+	<string>
+	"Token.h"
+
+1593462018 source:c:\users\hp\desktop\compilerlabsteps\phase5_compiler_release_and_report\c0 compiler source code\mipstranslator.cpp
+	<algorithm>
+	<cstdlib>
+	"MIPSTranslator.h"
+

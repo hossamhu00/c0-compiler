@@ -1,0 +1,254 @@
+#include <fstream>
+#include <cstdlib>
+
+#include "MiddleCode.h"
+#include "ErrorHandler.h"
+#include "Lexer.h"
+#include "Token.h"
+#include "TableItem.h"
+#include "SymbolTable.h"
+#include "Parser.h"
+
+#include "MIPSTranslator.h"
+
+
+using namespace std;
+string Itos(int n);
+string GetMidString(midInstr mc);
+
+
+int main()
+{
+    ofstream lexOut, mdOut, mipsOut;
+
+    lexOut.open("LexerResult.txt", ios::out);
+    mdOut.open("MiddleCode.txt", ios::out);
+    mipsOut.open("MIPS.asm", ios::out);
+
+
+    cout << "Please input source code file path:" << endl;
+    string fileName;
+    cin >> fileName ;
+
+    ErrorHandler eh;
+    Lexer lex(fileName, eh);
+    MiddleCode mc;
+    SymbolTable rt;
+    Parser par(lex, eh, mc, rt);
+    par.StartParsing();
+
+    MIPSTranslator mtr(mc, rt, par.TempTable, par.constZero);
+
+
+    if(eh.IsSuccessful())
+    {
+        cout<<"\nBuild Succeeded! Now output the result......"<<endl;
+        for(vector<Token*>::iterator p = par.tokens.begin(); p != par.tokens.end(); p++)
+        {
+            lexOut<<"In line:"<<(*p)->lineNum()<<"    "<<GetTypeName((*p)->type())<<": "<<(*p)->name()<<endl;
+        }
+        cout<<"Lexer Result in file: LexerResult.txt!"<<endl;
+
+        cout<<"\nGenerating the MiddleCode......"<<endl;
+
+        for(vector<midInstr>::iterator p = mc.code.begin(); p != mc.code.end(); p++)
+        {
+            if(GetMidString(*p)!="")
+                mdOut<<GetMidString(*p)<<endl;
+        }
+        cout<<"Middle Code in file: MiddleCode.txt!"<<endl;
+
+
+        cout<<"\nTranslating to MIPS assembly language..."<<endl;
+        mtr.translate();
+        for(vector<string>::iterator it = mtr.codes.begin(); it != mtr.codes.end(); it++)
+            mipsOut<<*it<<endl;
+        cout<<"MIPS code in file: MIPS.asm!"<<endl;
+
+    }
+    else
+    {
+        eh.PrintError();
+    }
+
+    lexOut.close();
+    mdOut.close();
+    mipsOut.close();
+
+    return 0;
+}
+
+//from int to string
+string Itos(int n)
+{
+    char buffer[20];
+    itoa(n, buffer, 10);
+    return string(buffer);
+}
+
+// It returns the string format of the three address code instruction
+string GetMidString(midInstr mc)
+{
+    switch(mc.op)
+    {
+        case ADD:
+        {
+
+            return mc.dst->name()+" = "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+" + "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case SUB:
+        {
+            return mc.dst->name()+" = "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+" - "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case MUL:
+        {
+            return mc.dst->name()+" = "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+" * "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case DIV:
+        {
+            return mc.dst->name()+" = "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+" / "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case ASSIGN:
+        {
+            return mc.dst->name()+" = "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case STR:
+        {
+            return string("");
+        }
+        case SETL:
+        {
+            return string("Label_") + mc.dst->name()+":";
+        }
+        case FUNC:
+        {
+            string type = string(mc.dst->type()==VOID_FUNC?"void":mc.dst->type()==INT_FUNC?"int":"char");
+            return type+" "+mc.dst->name()+"()";
+        }
+        case PARA:
+        {
+            string type = string(mc.dst->type()==INT?"int":"char");
+            return string("para ")+type+" "+mc.dst->name();
+        }
+        case PUSH:
+        {
+            return string("push ")+string(mc.dst->type()==CONST_CHAR?"\'"+string(1,char(mc.dst->value()))+"\'":
+            mc.dst->type()==CONST_INT?Itos(mc.dst->value()):mc.dst->name());
+        }
+        case CALL:
+        {
+            return string("call ")+mc.dst->name();
+        }
+        case JMP:
+        {
+            return string("JMP Label_")+mc.dst->name();
+        }
+        case NEG:
+        {
+            return mc.dst->name()+" = -"+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case RET:
+        {
+            if(mc.dst!=NULL)
+                return string("ret ")+string(mc.dst->type()==CONST_CHAR?"\'"+string(1,char(mc.dst->value()))+"\'":
+                mc.dst->type()==CONST_INT?Itos(mc.dst->value()):mc.dst->name());
+            else
+                return "ret";
+        }
+        case GET_RET:
+        {
+            return mc.dst->name()+" = ret";
+        }
+        case ASSIGN_ARR:
+        {
+            return mc.dst->name()+"["+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+"] = "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case GET_ARR:
+        {
+            return mc.dst->name()+" = "+mc.src1->name()+"["+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name())+"]";
+        }
+        case BLEZ:
+        {
+            return string("blez Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case BEQ:
+        {
+            return string("beq Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+", "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case BGTZ:
+        {
+            return string("bgtz Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case BNE:
+        {
+            return string("bne Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name())+", "+
+            string(mc.src2->type()==CONST_CHAR?"\'"+string(1,char(mc.src2->value()))+"\'":
+            mc.src2->type()==CONST_INT?Itos(mc.src2->value()):mc.src2->name());
+        }
+        case BGEZ:
+        {
+            return string("bgez Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case BLTZ:
+        {
+            return string("bltz Label_")+mc.dst->name()+", "+
+            string(mc.src1->type()==CONST_CHAR?"\'"+string(1,char(mc.src1->value()))+"\'":
+            mc.src1->type()==CONST_INT?Itos(mc.src1->value()):mc.src1->name());
+        }
+        case WRITE:
+        {
+            return string("write ")+mc.dst->name();
+        }
+        case READ:
+        {
+            return string("read ")+mc.dst->name();
+        }
+        case END_FUNC:
+        {
+            return string("end_func ")+mc.dst->name();
+        }
+        case END_PROC:
+        {
+            return string("end_prog ")+mc.dst->name();
+        }
+        default: return "";
+    }
+}
